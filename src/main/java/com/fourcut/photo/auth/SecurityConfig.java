@@ -59,6 +59,8 @@ public class SecurityConfig {
 				.requestMatchers("/d/**", "/api/downloads/**").permitAll()
 				.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/webjars/**").permitAll()
 				.requestMatchers("/actuator/health", "/actuator/info").permitAll()
+				// 도메인 루트(앱 소개로 보냄)와 AdMob 이 앱 소유를 확인하는 파일. 크롤러는 로그인하지 않는다.
+				.requestMatchers("/", "/app-ads.txt").permitAll()
 				.anyRequest().authenticated())
 			.exceptionHandling(exception -> exception
 				.authenticationEntryPoint(authenticationEntryPoint)
